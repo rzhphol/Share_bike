@@ -1,0 +1,8 @@
+CREATE TABLE IF NOT EXISTS ride_orders (
+ user_id VARCHAR(64) NOT NULL, com_id VARCHAR(64) NOT NULL,
+ start_time TIMESTAMP NOT NULL,start_lng DOUBLE PRECISION NOT NULL,start_lat DOUBLE PRECISION NOT NULL,
+ end_time TIMESTAMP NOT NULL,end_lng DOUBLE PRECISION NOT NULL,end_lat DOUBLE PRECISION NOT NULL,
+ PRIMARY KEY(user_id,com_id,start_time),CHECK(end_time>start_time),
+ CHECK(start_lng BETWEEN -180 AND 180 AND end_lng BETWEEN -180 AND 180),
+ CHECK(start_lat BETWEEN -90 AND 90 AND end_lat BETWEEN -90 AND 90)
+);
